@@ -91,7 +91,7 @@ public class WriteActivity extends Activity {
         );
 
         // 사진 제거 버튼 이벤트 처리
-        btnSelectImage.setOnClickListener(
+        btnRemoveImage.setOnClickListener(
                 v->{
                     removeImage();
                 }
@@ -140,25 +140,25 @@ public class WriteActivity extends Activity {
             Uri uri = data.getData();
 
             if(uri != null) {
-                try {
-                    //앱이 나중에도 앱을 열면 사진을 읽을 수 있도록 권한 유지
-                    int flags = data.getFlags()
-                            & (Intent.FLAG_GRANT_READ_URI_PERMISSION
-                            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-                    getContentResolver().takePersistableUriPermission(
-                                    uri,
-                                    flags
-                            );
-                    imageUri = uri.toString();
+                int flags = data.getFlags()
+                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-                    showImage();
-                } catch (Exception e) {
-                    Toast.makeText(
-                            this,
-                            "사진 접근 권한을 저장하지 못했습니다.",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                // flags가 0이면 최소한 READ 권한 플래그를 지정
+                if (flags == 0) {
+                    flags = Intent.FLAG_GRANT_READ_URI_PERMISSION;
                 }
+
+                try {
+                    getContentResolver().takePersistableUriPermission(uri, flags);
+                } catch (SecurityException e) {
+                    // 일부 앱/URI는 persistable 권한을 지원하지 않으므로 즉시 표시만 진행하거나
+                    // 앱 내부 캐시/파일로 복사해 저장하는 방식을 고려하세요.
+                    e.printStackTrace();
+                }
+
+                imageUri = uri.toString();
+                showImage();
             }
         }
     }
@@ -231,6 +231,12 @@ public class WriteActivity extends Activity {
                 radioEmotion.check(R.id.radioLove);
                 break;
         }
+
+        imageUri = diary.getImageUri();
+
+        if(imageUri != null && !imageUri.isEmpty()) {
+            showImage();
+        }
     }
 
     private void saveDiary() {
@@ -273,7 +279,7 @@ public class WriteActivity extends Activity {
         }
 
         if (diaryId == -1) { //일기 새로 쓰기 모드
-            dbHelper.insertDiary(date, emotionId, content);
+            dbHelper.insertDiary(date, emotionId, content, imageUri);
             Toast.makeText(
                     this,
                     "일기가 저장되었습니다.",
@@ -285,7 +291,8 @@ public class WriteActivity extends Activity {
                     diaryId,
                     date,
                     emotionId,
-                    content
+                    content,
+                    imageUri
             );
 
             Toast.makeText(

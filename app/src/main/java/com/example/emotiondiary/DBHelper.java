@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DBHelper extends SQLiteOpenHelper {
 
     //데이터베이스 이름
-    private static final String DB_NAME = "emotionDiary.db";
+    private static final String DB_NAME = "emotionDiaryImg.db";
 
     //데이터베이스 버전
     private static final int DB_VERSION = 1;
