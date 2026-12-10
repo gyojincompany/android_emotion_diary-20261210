@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFF9F2">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="오늘의 감정일기"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="15dp" />
+
+        <TextView
+            android:id="@+id/txtDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:padding="10dp" />
+
+        <RadioGroup
+            android:id="@+id/radioEmotion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioHappy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😀 행복"
+                android:textSize="18sp" />
+
+            <RadioButton
+                android:id="@+id/radioNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😐 보통"
+                android:textSize="18sp" />
+
+            <RadioButton
+                android:id="@+id/radioSad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😟 슬픔"
+                android:textSize="18sp" />
+
+            <RadioButton
+                android:id="@+id/radioAngry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😡 화남"
+                android:textSize="18sp" />
+
+            <RadioButton
+                android:id="@+id/radioLove"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😍 사랑"
+                android:textSize="18sp" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/editContent"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:gravity="top"
+            android:hint="오늘 하루는..."
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="일기 저장하기"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>
