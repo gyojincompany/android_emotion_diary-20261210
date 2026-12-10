@@ -1,0 +1,111 @@
+package com.example.emotiondiary;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+
+public class DBHelper extends SQLiteOpenHelper {
+
+    //데이터베이스 이름
+    private static final String DB_NAME = "emotionDiary.db";
+
+    //데이터베이스 버전
+    private static final int DB_VERSION = 1;
+
+    //테이블 이름
+    private static final String TABLE_NAME = "diary";
+
+    //생성자
+    public DBHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    //테이블 생성
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String sql = "CREATE TABLE diary (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "date TEXT, " +
+                "emotionId INTEGER, " +
+                "content TEXT)";
+
+        db.execSQL(sql); //sql문 실행->테이블 생성
+    }
+
+    //데이터베이스 버전 변경 시 호출
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+
+        db.execSQL("DROP TABLE IF EXISTS diary");
+
+        onCreate(db);
+    }
+
+    //일기 생성 메서드
+    public Long insertDiary(String date, int emotionId, String content) {
+
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+
+        values.put("date", date);
+        values.put("emotionId", emotionId);
+        values.put("content", content);
+
+        Long result = db.insert("diary", null, values);
+        //성공하면 생성된 행번호를 반환, 실패하면 -1이 반환
+
+        db.close();
+
+        return result;
+    }
+
+    //모든 일기 조회
+    public ArrayList<Diary> getAllDiaryList(boolean newsort) {
+
+        ArrayList<Diary> diaryList = new ArrayList<>();
+        //일기들을 담을 빈 리스트 선언
+
+        SQLiteDatabase db = getReadableDatabase();
+
+        String order = newsort ? "id DESC" : "id ASC";
+
+        Cursor cursor = db.query(
+                "diary", //테이블 이름
+                null, //조회할 컬럼 명-> * -> null
+                null, //where 조건 -> 모든 일기 리스트 가져오기 -> null
+                null, //조건절
+                null, //group by -> null
+                null, //having 절 -> null
+                order
+        );
+
+        while (cursor.moveToNext()) {
+            int id = cursor.getInt(cursor.getColumnIndexOrThrow("id"));
+            String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+            int emotionId = cursor.getInt(cursor.getColumnIndexOrThrow("emotionId"));
+            String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+
+            Diary diary = new Diary(id, date, emotionId, content);
+
+            diaryList.add(diary);
+        }
+        cursor.close();
+        db.close();
+
+        return diaryList;
+
+    }
+
+    //특정 번호의 일기1개 조회
+
+    //일기 수정
+
+    //일기 삭제
+
+
+}
