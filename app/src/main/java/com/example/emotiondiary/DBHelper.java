@@ -102,6 +102,36 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     //특정 번호의 일기1개 조회
+    public Diary getDiary(int id) {
+
+        SQLiteDatabase db = getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "diary",
+                null,
+                "id=?",
+                new String[]{String.valueOf(id)},
+                null,
+                null,
+                null
+                //SELECT * FROM diary WHERE id=?
+        );
+
+        Diary diary = null;
+
+        if (cursor.moveToFirst()) {
+           String date  = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+           int emotionId = cursor.getInt(cursor.getColumnIndexOrThrow("emotionId"));
+           String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+
+           diary = new Diary(id, date, emotionId, content);
+        }
+
+        cursor.close();
+        db.close();
+
+        return diary;
+    }
 
     //일기 수정
 
