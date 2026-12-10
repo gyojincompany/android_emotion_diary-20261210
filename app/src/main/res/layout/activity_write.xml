@@ -79,6 +79,29 @@
             android:background="#FFFFFF" />
 
         <Button
+            android:id="@+id/btnSelectImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="사진 첨부하기"
+            android:layout_marginTop="15dp" />
+
+        <ImageView
+            android:id="@+id/imagePreview"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:layout_marginTop="10dp"
+            android:contentDescription="첨부 사진 미리보기" />
+
+        <Button
+            android:id="@+id/btnRemoveImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="사진 제거하기"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

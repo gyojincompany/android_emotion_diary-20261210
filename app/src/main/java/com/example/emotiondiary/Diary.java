@@ -1,18 +1,22 @@
 package com.example.emotiondiary;
 
-//일기 한개를 담을 DTO 클래스
+//일기 객체를 담을 dto
 public class Diary {
 
-    private int id; //기본키 일기 번호
-    private String date; //일기 쓴 날짜
+    private int id; //일기 번호
+    private String date; //작성 날짜
     private int emotionId; //감정 이미지 번호
     private String content; //일기 내용
 
-    public Diary(int id, String date, int emotionId, String content) {
+    //첨부한 사진 uri 저장 추가
+    private String imageUri;
+
+    public Diary(int id, String date, int emotionId, String content, String imageUri) {
         this.id = id;
         this.date = date;
         this.emotionId = emotionId;
         this.content = content;
+        this.imageUri = imageUri;
     }
 
     public int getId() {
@@ -45,5 +49,13 @@ public class Diary {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public String getImageUri() {
+        return imageUri;
+    }
+
+    public void setImageUri(String imageUri) {
+        this.imageUri = imageUri;
     }
 }

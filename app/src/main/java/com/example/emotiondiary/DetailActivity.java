@@ -75,7 +75,7 @@ public class DetailActivity extends Activity {
         );
     }
 
-    //특정 id의 일기 상세정보를 조회하는 멧더ㅡ
+    //특정 id의 일기 상세정보를 조회하는 메서드
     private void loadDiary() {
         Diary diary = dbHelper.getDiary(diaryId);
 

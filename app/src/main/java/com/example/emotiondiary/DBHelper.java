@@ -31,7 +31,8 @@ public class DBHelper extends SQLiteOpenHelper {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "date TEXT, " +
                 "emotionId INTEGER, " +
-                "content TEXT)";
+                "content TEXT, " +
+                "imageUri TEXT)";
 
         db.execSQL(sql); //sql문 실행->테이블 생성
     }
@@ -46,7 +47,7 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     //일기 생성 메서드
-    public Long insertDiary(String date, int emotionId, String content) {
+    public Long insertDiary(String date, int emotionId, String content, String imageUri) {
 
         SQLiteDatabase db = getWritableDatabase();
 
@@ -55,6 +56,7 @@ public class DBHelper extends SQLiteOpenHelper {
         values.put("date", date);
         values.put("emotionId", emotionId);
         values.put("content", content);
+        values.put("imageUri", imageUri);
 
         Long result = db.insert("diary", null, values);
         //성공하면 생성된 행번호를 반환, 실패하면 -1이 반환
@@ -89,8 +91,9 @@ public class DBHelper extends SQLiteOpenHelper {
             String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
             int emotionId = cursor.getInt(cursor.getColumnIndexOrThrow("emotionId"));
             String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+            String imageUri = cursor.getString(cursor.getColumnIndexOrThrow("imageUri"));
 
-            Diary diary = new Diary(id, date, emotionId, content);
+            Diary diary = new Diary(id, date, emotionId, content, imageUri);
 
             diaryList.add(diary);
         }
@@ -120,11 +123,12 @@ public class DBHelper extends SQLiteOpenHelper {
         Diary diary = null;
 
         if (cursor.moveToFirst()) {
-           String date  = cursor.getString(cursor.getColumnIndexOrThrow("date"));
-           int emotionId = cursor.getInt(cursor.getColumnIndexOrThrow("emotionId"));
-           String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+            String date  = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+            int emotionId = cursor.getInt(cursor.getColumnIndexOrThrow("emotionId"));
+            String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+            String imageUri = cursor.getString(cursor.getColumnIndexOrThrow("imageUri"));
 
-           diary = new Diary(id, date, emotionId, content);
+            diary = new Diary(id, date, emotionId, content, imageUri);
         }
 
         cursor.close();
@@ -134,7 +138,8 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     //일기 수정
-    public int updateDiary(int id, String date, int emotionId, String content) {
+    public int updateDiary(int id, String date, int emotionId, String content, String imageUri) {
+
         SQLiteDatabase db = getWritableDatabase();
 
         ContentValues values = new ContentValues();
@@ -142,6 +147,7 @@ public class DBHelper extends SQLiteOpenHelper {
         values.put("date", date);
         values.put("emotionId", emotionId);
         values.put("content",content);
+        values.put("imageUri", imageUri);
 
         int result = db.update(
                 "diary",
