@@ -82,7 +82,7 @@ public class MainActivity extends AppCompatActivity {
         for(Diary diary :diaryList) {
 
             String item =
-                    diary.getEmotionId() + " " + diary.getDate() + "\n"
+                    getEmotion(diary.getEmotionId()) + " " + diary.getDate() + "\n"
                     + diary.getContent();
 
             displayList.add(item);
@@ -98,6 +98,30 @@ public class MainActivity extends AppCompatActivity {
         //안드로이드 기본 한칸 -> simple_list_item_1
         //simple_list_item_1 기본 한칸 씩 사용해서 diaplayList를 출력
         listDiary.setAdapter(adapter);
+    }
+
+    private String getEmotion(int emotionId) {
+
+        switch (emotionId) {
+
+            case 1:
+                return "😊 행복";
+
+            case 2:
+                return "😐 보통";
+
+            case 3:
+                return "😢 슬픔";
+
+            case 4:
+                return "😡 화남";
+
+            case 5:
+                return "🥰 사랑";
+
+            default:
+                return "감정 없음";
+        }
     }
 
     //일기 쓴 후나 일기 내용 본 후에 다시 메인화면으로 복귀->목록 갱신
