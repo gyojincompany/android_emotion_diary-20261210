@@ -73,7 +73,7 @@ public class WriteActivity extends Activity {
     }
 
     //기존 일기 불러오기
-    public void loadDiary() {
+    private void loadDiary() {
         Diary diary = dbHelper.getDiary(diaryId);
 
         if(diary == null) { //참->해당 일기 존재하지 않음
@@ -110,7 +110,7 @@ public class WriteActivity extends Activity {
         }
     }
 
-    public void saveDiary() {
+    private void saveDiary() {
         String date = txtDate.getText().toString();
         String content = editContent.getText().toString().trim();
         int checkedId = radioEmotion.getCheckedRadioButtonId();
@@ -172,7 +172,7 @@ public class WriteActivity extends Activity {
             ).show();
         }
 
-        finish(); //저장 후에 화면을 닫고, 이전화면으로 복귀
+        finish(); //저장 후에 화면을 닫고, 이전화면(백그라운드의 화면)으로 복귀
     }
 
 }
