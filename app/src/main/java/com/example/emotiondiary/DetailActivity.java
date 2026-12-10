@@ -2,8 +2,10 @@ package com.example.emotiondiary;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,6 +17,8 @@ public class DetailActivity extends Activity {
     TextView txtDetailDate;
     TextView txtDetailEmotion;
     TextView txtDetailContent;
+
+    ImageView imageDetail;
 
     Button btnEdit;
     Button btnDelete;
@@ -34,6 +38,7 @@ public class DetailActivity extends Activity {
         txtDetailDate = findViewById(R.id.txtDetailDate);
         txtDetailEmotion = findViewById(R.id.txtDetailEmotion);
         txtDetailContent = findViewById(R.id.txtDetailContent);
+        imageDetail = findViewById(R.id.imageDetail);
 
         btnEdit = findViewById(R.id.btnEdit);
         btnDelete = findViewById(R.id.btnDelete);
@@ -95,6 +100,35 @@ public class DetailActivity extends Activity {
         txtDetailContent.setText(diary.getContent());
         txtDetailEmotion.setText(getEmotion(diary.getEmotionId()));
         //감정 이모지 선택을 숫자->이모지를 포함한 문자열로 출력
+        //사진 출력
+        String imageUri = diary.getImageUri();
+
+        if (imageUri != null && !imageUri.isEmpty()) {
+            try {
+                imageDetail.setImageURI(
+                        Uri.parse(imageUri)
+                );
+
+                imageDetail.setVisibility(
+                        ImageView.VISIBLE
+                );
+            } catch (Exception e) {
+                imageDetail.setVisibility(
+                        ImageView.GONE
+                );
+
+                Toast.makeText(
+                        this,
+                        "사진을 불러오지 못했습니다.",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        } else {
+            imageDetail.setImageURI(null);
+            imageDetail.setVisibility(
+                    ImageView.GONE
+            );
+        }
     }
 
     private void deleteDiary() {

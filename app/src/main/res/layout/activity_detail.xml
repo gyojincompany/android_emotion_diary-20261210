@@ -38,6 +38,15 @@
         android:padding="12dp"
         android:background="#FFFFFF" />
 
+    <ImageView
+        android:id="@+id/imageDetail"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:layout_margin="10dp"
+        android:contentDescription="일기에 첨부된 사진" />
+
     <Button
         android:id="@+id/btnEdit"
         android:layout_width="match_parent"
