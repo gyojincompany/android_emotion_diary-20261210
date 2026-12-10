@@ -134,8 +134,40 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     //일기 수정
+    public int updateDiary(int id, String date, int emotionId, String content) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+
+        values.put("date", date);
+        values.put("emotionId", emotionId);
+        values.put("content",content);
+
+        int result = db.update(
+                "diary",
+                values,
+                "id=?",
+                new String[]{String.valueOf(id)}
+        ); //성공했을 경우 반환되는 값->수정된 행의 갯수
+
+        db.close();
+
+        return result; //result->1이면 수정 성공
+    }
 
     //일기 삭제
+    public int deleteDiary(int id) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        int result = db.delete(
+                "diary",
+                "id=?",
+                new String[]{String.valueOf(id)}
+        );
+
+        db.close();
+        return result; //삭제된 행의 갯수가 반환 -> 1
+    };
 
 
 }
