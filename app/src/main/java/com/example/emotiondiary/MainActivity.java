@@ -71,6 +71,24 @@ public class MainActivity extends AppCompatActivity {
 
         //일기 목록에서 일기 1개 항목을 클릭
         //클릭->일기 상세보기 화면으로 이동
+        listDiary.setOnItemClickListener(
+                (parent, view, position, id) -> {
+                   Diary diary = diaryList.get(position);
+                   //일기 리스트내의 해당 일기의 인덱스->position
+
+                   Intent intent = new Intent(
+                           MainActivity.this,
+                           DetailActivity.class
+                   );
+
+                   intent.putExtra(
+                           "diaryId",
+                           diary.getId()
+                   );
+
+                   startActivity(intent);
+                }
+        );
     }
 
     //일기 목록 다시 불러오기
