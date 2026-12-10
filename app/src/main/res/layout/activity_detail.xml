@@ -50,4 +50,10 @@
         android:layout_height="wrap_content"
         android:text="삭제하기" />
 
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="목록으로 가기" />
+
 </LinearLayout>

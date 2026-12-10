@@ -19,6 +19,8 @@ public class DetailActivity extends Activity {
     Button btnEdit;
     Button btnDelete;
 
+    Button btnBack;
+
     DBHelper dbHelper;
 
     int diaryId; //일기 상세내용을 보기 위한 일기 기본키 id
@@ -35,6 +37,7 @@ public class DetailActivity extends Activity {
 
         btnEdit = findViewById(R.id.btnEdit);
         btnDelete = findViewById(R.id.btnDelete);
+        btnBack = findViewById(R.id.btnBack);
 
         dbHelper = new DBHelper(this);
 
@@ -61,6 +64,13 @@ public class DetailActivity extends Activity {
         btnDelete.setOnClickListener(
                 v->{
                     deleteDiary(); //일기 삭제  함수
+                }
+        );
+
+        //목록으로 돌아가기 버튼
+        btnBack.setOnClickListener(
+                v->{
+                    finish(); //이전화면으로 돌아가기
                 }
         );
     }
